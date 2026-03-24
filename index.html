@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Access</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #2f3447;
+  color: white;
+  text-align: center;
+}
+
+.header {
+  font-size: 22px;
+  padding: 15px;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card {
+  background: white;
+  color: black;
+  margin: 15px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.topbar {
+  background: #f5a400;
+  color: white;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.time {
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+canvas {
+  margin: 10px 0;
+}
+
+.refresh {
+  color: gray;
+  font-size: 14px;
+}
+
+.timer {
+  color: #22c55e;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.footer {
+  color: #ccc;
+  font-size: 14px;
+  padding: 20px;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">QR Access</div>
+
+<div class="name">Trần Văn Huy (V25091240)</div>
+
+<div class="card">
+  <div class="topbar">
+    将二维码对准扫描器刷新出场
+  </div>
+
+  <div class="time" id="time"></div>
+
+  <canvas id="qr"></canvas>
+
+  <div class="refresh">刷新二维码</div>
+
+  <div class="timer" id="count">00:30</div>
+</div>
+
+<div class="footer">
+尊敬的员工您好，您已进入企业涉密区域，<br>
+出于企业安全考虑，您的手机摄像头将被禁止，<br>
+感谢您的配合。
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<script>
+let countdown = 30;
+
+function pad(n){
+  return n < 10 ? "0" + n : n;
+}
+
+function updateTime() {
+  const now = new Date();
+  const timeStr =
+    now.getFullYear() + "-" +
+    pad(now.getMonth()+1) + "-" +
+    pad(now.getDate()) + " " +
+    pad(now.getHours()) + ":" +
+    pad(now.getMinutes()) + ":" +
+    pad(now.getSeconds());
+
+  document.getElementById("time").innerText = timeStr;
+}
+
+function generateQR() {
+  const text = "USER-" + Date.now();
+  QRCode.toCanvas(document.getElementById('qr'), text, {
+    width: 220
+  });
+}
+
+function updateCountdown() {
+  document.getElementById("count").innerText =
+    "00:" + pad(countdown);
+
+  countdown--;
+
+  if (countdown < 0) {
+    countdown = 30;
+    generateQR();
+  }
+}
+
+function run() {
+  updateTime();
+  updateCountdown();
+}
+
+generateQR();
+setInterval(run, 1000);
+</script>
+
+</body>
+</html>
